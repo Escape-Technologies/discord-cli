@@ -1,0 +1,22 @@
+{
+  "name": "discord-cli",
+  "version": "1.0.0",
+  "description": "CLI to interact with Discord as a bot",
+  "main": "bin/discord-cli.js",
+  "bin": {
+    "discord-cli": "./bin/discord-cli.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node bin/discord-cli.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "commander": "^14.0.3",
+    "discord.js": "^14.25.1",
+    "docx": "^9.6.1",
+    "dotenv": "^17.2.3"
+  }
+}

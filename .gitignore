@@ -1,0 +1,36 @@
+node_modules/
+.env
+.DS_Store
+npm-debug.log*
+
+# Data exports and dumps
+*.json
+!package.json
+!package-lock.json
+*.csv
+*.jsonl
+*.html
+*.pdf
+
+# Temporary/generated scripts
+generate-*.js
+
+# Internal docs
+process-improvements.md
+
+# Legacy scripts
+index.js
+list-channels.js
+token-counter.js
+
+# Data directories
+threads/
+
+# Unrelated projects
+wiki-escape/
+
+# MCP config (contains local service URLs)
+.mcp.json
+
+# Claude Code config (contains internal team data)
+.claude/
