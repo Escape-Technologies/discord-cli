@@ -20,6 +20,16 @@ program
   .option('--json', 'Output as JSON (for machine consumption)');
 
 program
+  .command('guilds')
+  .description('List all guilds (servers) this bot is a member of')
+  .action(
+    withClient(async (client, opts) => {
+      const guilds = require('../lib/commands/guilds');
+      await guilds(client, { ...opts, json: program.opts().json });
+    })
+  );
+
+program
   .command('channels')
   .description('List channels in a server')
   .requiredOption('-s, --server <id>', 'Server (guild) ID')
@@ -45,12 +55,28 @@ program
   );
 
 program
+  .command('channel-create')
+  .description('Create a channel in a server')
+  .requiredOption('-s, --server <id>', 'Server (guild) ID')
+  .requiredOption('-n, --name <name>', 'Channel name')
+  .option('--type <type>', 'Channel type: text, announcement, forum (default: text)')
+  .option('--category <id>', 'Parent category ID')
+  .option('--topic <text>', 'Channel topic')
+  .action(
+    withClient(async (client, opts) => {
+      const channelCreate = require('../lib/commands/channel-create');
+      await channelCreate(client, { ...opts, json: program.opts().json });
+    })
+  );
+
+program
   .command('send')
   .description('Send a message to a channel')
   .requiredOption('-c, --channel <id>', 'Channel ID')
   .option('-m, --message <text>', 'Message content (use - for stdin)')
   .option('--reply <messageId>', 'Reply to a specific message')
   .option('-f, --file <path>', 'Attach a file')
+  .option('--mention-roles <roleIds>', 'Comma-separated role IDs to allow mentioning')
   .action(
     withClient(async (client, opts) => {
       const send = require('../lib/commands/send');
@@ -93,6 +119,29 @@ program
     withClient(async (client, opts) => {
       const threadCreate = require('../lib/commands/thread-create');
       await threadCreate(client, { ...opts, json: program.opts().json });
+    })
+  );
+
+program
+  .command('channel-delete')
+  .description('Delete a channel')
+  .requiredOption('-c, --channel <id>', 'Channel ID')
+  .option('--reason <text>', 'Audit log reason')
+  .action(
+    withClient(async (client, opts) => {
+      const channelDelete = require('../lib/commands/channel-delete');
+      await channelDelete(client, { ...opts, json: program.opts().json });
+    })
+  );
+
+program
+  .command('roles')
+  .description('List roles in a server')
+  .requiredOption('-s, --server <id>', 'Server (guild) ID')
+  .action(
+    withClient(async (client, opts) => {
+      const roles = require('../lib/commands/roles');
+      await roles(client, { ...opts, json: program.opts().json });
     })
   );
 
