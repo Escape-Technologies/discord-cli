@@ -115,6 +115,7 @@ program
   .requiredOption('--name <name>', 'Thread name')
   .option('-m, --message <text>', 'First message in the thread (defaults to thread name for forums)')
   .option('--message-id <id>', 'Create thread from an existing message')
+  .option('--mention-roles <roleIds>', 'Comma-separated role IDs to allow mentioning in the starter message')
   .action(
     withClient(async (client, opts) => {
       const threadCreate = require('../lib/commands/thread-create');
